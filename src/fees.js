@@ -7,5 +7,5 @@ export function parkingFee(minutes) {
 		return 0;
 	}
 	const hours = Math.ceil(minutes / 60);
-	return hours * HOURLY_RATE;
+	return Math.min(hours * HOURLY_RATE, DAILY_MAX);
 }
