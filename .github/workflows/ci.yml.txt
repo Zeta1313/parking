@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+   branches: [master]
+
+jobs:
+  parking:
+   runs-on: ubuntu-latest
+   steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup=setup-node@v7
+    - with:
+       node-version: 20
+    - run: npm ci
+    - run: npm run lint	
